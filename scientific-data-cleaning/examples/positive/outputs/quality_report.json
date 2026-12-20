@@ -1,0 +1,62 @@
+{
+  "generated_from": "conv.csv",
+  "rows": 7,
+  "columns": 6,
+  "field_level": [
+    {
+      "column": "sample_id",
+      "n": 7,
+      "n_blank": 0,
+      "blank_rate": 0.0
+    },
+    {
+      "column": "site",
+      "n": 7,
+      "n_blank": 0,
+      "blank_rate": 0.0
+    },
+    {
+      "column": "conc",
+      "n": 7,
+      "n_blank": 1,
+      "blank_rate": 0.1429
+    },
+    {
+      "column": "conc_unit",
+      "n": 7,
+      "n_blank": 0,
+      "blank_rate": 0.0
+    },
+    {
+      "column": "temp",
+      "n": 7,
+      "n_blank": 0,
+      "blank_rate": 0.0
+    },
+    {
+      "column": "date",
+      "n": 7,
+      "n_blank": 0,
+      "blank_rate": 0.0
+    }
+  ],
+  "summary": {
+    "n_changes": 3,
+    "changes_by_action": {
+      "fix_encoding": 1,
+      "dedupe_remove": 1,
+      "unit_convert": 1
+    },
+    "missing_by_class": {
+      "empty": 1,
+      "placeholder": 1,
+      "below_lod": 1,
+      "not_detected": 1,
+      "numeric_zero": 1
+    },
+    "outliers": {
+      "physical": 2,
+      "iqr": 0
+    }
+  }
+}

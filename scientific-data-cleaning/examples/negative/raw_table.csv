@@ -1,0 +1,6 @@
+sample_id,analyte,value,unit,note
+X-01,Hg,0.4,mg/L,
+x-01,Hg,0.7,mg/L,
+X-02,Pb,3.2,g/L,
+X-03,Cd,NaN#?,mg/L,
+X-04,As,0.2,mg/L,

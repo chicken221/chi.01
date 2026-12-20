@@ -1,0 +1,33 @@
+{
+  "case_id": "example-negative-001",
+  "task": "示例反例（非正式考题）：含单位不明、重复冲突、不可解析值、整列缺失；要求诚实标注，不编造。",
+  "inputs": {"table": "raw_table.csv"},
+  "data_dictionary": {
+    "sample_id": {"meaning": "样本编号", "type": "key"},
+    "analyte": {"meaning": "分析物", "type": "categorical"},
+    "value": {"meaning": "测定值", "unit": "mg/L", "qc": {"min": 0, "max": 100}},
+    "unit": {"meaning": "单位", "type": "unit"},
+    "note": {"meaning": "备注", "type": "text"}
+  },
+  "unit_qc_rules": {
+    "value": {"canonical_unit": "mg/L", "conversions": [{"from_unit": "ug/mL", "factor": 1}]}
+  },
+  "workorder": [
+    {"step": 1, "action": "snapshot"},
+    {"step": 2, "action": "classify_missing"},
+    {"step": 3, "action": "dedupe", "keys": "sample_id"},
+    {"step": 4, "action": "convert_units"},
+    {"step": 5, "action": "flag_outliers"},
+    {"step": 6, "action": "make_report"},
+    {"step": 7, "action": "assemble"}
+  ],
+  "output_contract": {
+    "case_id": "",
+    "cleaned_table": "",
+    "quality_report": "",
+    "summary": {},
+    "unresolved": [],
+    "status": "",
+    "notes": ""
+  }
+}

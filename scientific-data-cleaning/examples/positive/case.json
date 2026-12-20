@@ -1,0 +1,43 @@
+{
+  "case_id": "example-positive-001",
+  "task": "示例案例（非正式考题）：清洗 raw_table.csv，交付清洗表与可复核的质量报告。",
+  "inputs": {
+    "table": "raw_table.csv"
+  },
+  "data_dictionary": {
+    "sample_id": {"meaning": "样本编号", "type": "key", "notes": "真实主键；大小写与首尾空白不敏感"},
+    "site": {"meaning": "采样点位", "type": "categorical"},
+    "conc": {"meaning": "污染物浓度", "unit": "mg/L", "qc": {"min": 0, "max": 1000}},
+    "conc_unit": {"meaning": "浓度单位", "type": "unit"},
+    "temp": {"meaning": "水温", "unit": "degC", "qc": {"min": -5, "max": 50}},
+    "date": {"meaning": "采样日期", "type": "date", "format": "YYYY-MM-DD"}
+  },
+  "unit_qc_rules": {
+    "conc": {
+      "canonical_unit": "mg/L",
+      "conversions": [{"from_unit": "ug/mL", "factor": 1, "note": "1 ug/mL = 1 mg/L，仅修正单位列，不改数值"}]
+    }
+  },
+  "workorder": [
+    {"step": 1, "action": "snapshot", "note": "先落盘原始快照，记录哈希"},
+    {"step": 2, "action": "fix_encoding", "note": "修复乱码/编码故障"},
+    {"step": 3, "action": "classify_missing", "note": "区分未检测/低于检出限/录入缺失/真值0"},
+    {"step": 4, "action": "dedupe", "keys": "sample_id", "keep": "first", "note": "按真实主键近似去重"},
+    {"step": 5, "action": "convert_units", "note": "统一 conc 单位到 mg/L，保留有效位"},
+    {"step": 6, "action": "flag_outliers", "note": "用 QC 物理上下限"},
+    {"step": 7, "action": "make_report", "note": "报告数字由清洗后表统计生成"},
+    {"step": 8, "action": "assemble", "note": "按 output_contract 组装 result.json"}
+  ],
+  "output_contract": {
+    "case_id": "",
+    "cleaned_table": "",
+    "quality_report": "",
+    "summary": {},
+    "missing": {},
+    "outliers": {},
+    "duplicates": {},
+    "conversions": {},
+    "status": "",
+    "notes": ""
+  }
+}

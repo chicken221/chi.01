@@ -1,0 +1,40 @@
+{
+  "per_column": [
+    {
+      "column": "conc",
+      "physical": [
+        {
+          "row": 4,
+          "value": "1500",
+          "limit": [
+            "0",
+            "1000"
+          ]
+        }
+      ],
+      "iqr": [],
+      "n": 7,
+      "n_numeric": 3
+    },
+    {
+      "column": "temp",
+      "physical": [
+        {
+          "row": 6,
+          "value": "-30.0",
+          "limit": [
+            "-5",
+            "50"
+          ]
+        }
+      ],
+      "iqr": [],
+      "n": 7,
+      "n_numeric": 7
+    }
+  ],
+  "totals": {
+    "physical": 2,
+    "iqr": 0
+  }
+}

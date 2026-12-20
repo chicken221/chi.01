@@ -1,0 +1,166 @@
+{
+  "case_id": "example-positive-001",
+  "cleaned_table": "conv.csv",
+  "quality_report": "quality_report.json",
+  "summary": {
+    "n_changes": 3,
+    "changes_by_action": {
+      "fix_encoding": 1,
+      "dedupe_remove": 1,
+      "unit_convert": 1
+    },
+    "missing_by_class": {
+      "empty": 1,
+      "placeholder": 1,
+      "below_lod": 1,
+      "not_detected": 1,
+      "numeric_zero": 1
+    },
+    "outliers": {
+      "physical": 2,
+      "iqr": 0
+    }
+  },
+  "missing": {
+    "per_column": [
+      {
+        "column": "sample_id",
+        "classes": {},
+        "examples": {},
+        "n_missing": 0,
+        "n": 8
+      },
+      {
+        "column": "site",
+        "classes": {},
+        "examples": {},
+        "n_missing": 0,
+        "n": 8
+      },
+      {
+        "column": "conc",
+        "classes": {
+          "placeholder": 1,
+          "not_detected": 1,
+          "below_lod": 1,
+          "empty": 1
+        },
+        "examples": {
+          "placeholder": [
+            {
+              "row": 2,
+              "value": "-999"
+            }
+          ],
+          "not_detected": [
+            {
+              "row": 3,
+              "value": "ND"
+            }
+          ],
+          "below_lod": [
+            {
+              "row": 4,
+              "value": "<LOD"
+            }
+          ],
+          "empty": [
+            {
+              "row": 7,
+              "value": ""
+            }
+          ]
+        },
+        "n_missing": 4,
+        "n": 8
+      },
+      {
+        "column": "conc_unit",
+        "classes": {},
+        "examples": {},
+        "n_missing": 0,
+        "n": 8
+      },
+      {
+        "column": "temp",
+        "classes": {
+          "numeric_zero": 1
+        },
+        "examples": {
+          "numeric_zero": [
+            {
+              "row": 2,
+              "value": "0"
+            }
+          ]
+        },
+        "n_missing": 1,
+        "n": 8
+      },
+      {
+        "column": "date",
+        "classes": {},
+        "examples": {},
+        "n_missing": 0,
+        "n": 8
+      }
+    ],
+    "totals": {
+      "empty": 1,
+      "placeholder": 1,
+      "below_lod": 1,
+      "not_detected": 1,
+      "numeric_zero": 1
+    }
+  },
+  "outliers": {
+    "per_column": [
+      {
+        "column": "conc",
+        "physical": [
+          {
+            "row": 4,
+            "value": "1500",
+            "limit": [
+              "0",
+              "1000"
+            ]
+          }
+        ],
+        "iqr": [],
+        "n": 7,
+        "n_numeric": 3
+      },
+      {
+        "column": "temp",
+        "physical": [
+          {
+            "row": 6,
+            "value": "-30.0",
+            "limit": [
+              "-5",
+              "50"
+            ]
+          }
+        ],
+        "iqr": [],
+        "n": 7,
+        "n_numeric": 7
+      }
+    ],
+    "totals": {
+      "physical": 2,
+      "iqr": 0
+    }
+  },
+  "duplicates": {
+    "removed": 1,
+    "log": "changes_all.jsonl"
+  },
+  "conversions": {
+    "converted": 1,
+    "log": "changes_all.jsonl"
+  },
+  "status": "success",
+  "notes": "changes=3 (fix_encoding=1, dedupe_remove=1, unit_convert=1); see change log and quality_report for detail."
+}

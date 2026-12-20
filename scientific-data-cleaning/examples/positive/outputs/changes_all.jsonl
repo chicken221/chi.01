@@ -1,0 +1,3 @@
+{"action": "fix_encoding", "column": "site", "row": 1, "from": "åŒ—åŒ–", "to": "北化", "rule": "mojibake roundtrip"}
+{"action": "dedupe_remove", "key": "a-01", "row": 1, "kept_row": 0, "rule": "canonical key=a-01; keep=first"}
+{"action": "unit_convert", "column": "conc", "row": 5, "from": "8.7", "to": "8.7", "unit_from": "ug/mL", "unit_to": "mg/L", "rule": "ug/mL -> mg/L factor=1 offset=0"}

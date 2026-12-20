@@ -1,0 +1,92 @@
+{
+  "per_column": [
+    {
+      "column": "sample_id",
+      "classes": {},
+      "examples": {},
+      "n_missing": 0,
+      "n": 8
+    },
+    {
+      "column": "site",
+      "classes": {},
+      "examples": {},
+      "n_missing": 0,
+      "n": 8
+    },
+    {
+      "column": "conc",
+      "classes": {
+        "placeholder": 1,
+        "not_detected": 1,
+        "below_lod": 1,
+        "empty": 1
+      },
+      "examples": {
+        "placeholder": [
+          {
+            "row": 2,
+            "value": "-999"
+          }
+        ],
+        "not_detected": [
+          {
+            "row": 3,
+            "value": "ND"
+          }
+        ],
+        "below_lod": [
+          {
+            "row": 4,
+            "value": "<LOD"
+          }
+        ],
+        "empty": [
+          {
+            "row": 7,
+            "value": ""
+          }
+        ]
+      },
+      "n_missing": 4,
+      "n": 8
+    },
+    {
+      "column": "conc_unit",
+      "classes": {},
+      "examples": {},
+      "n_missing": 0,
+      "n": 8
+    },
+    {
+      "column": "temp",
+      "classes": {
+        "numeric_zero": 1
+      },
+      "examples": {
+        "numeric_zero": [
+          {
+            "row": 2,
+            "value": "0"
+          }
+        ]
+      },
+      "n_missing": 1,
+      "n": 8
+    },
+    {
+      "column": "date",
+      "classes": {},
+      "examples": {},
+      "n_missing": 0,
+      "n": 8
+    }
+  ],
+  "totals": {
+    "empty": 1,
+    "placeholder": 1,
+    "below_lod": 1,
+    "not_detected": 1,
+    "numeric_zero": 1
+  }
+}

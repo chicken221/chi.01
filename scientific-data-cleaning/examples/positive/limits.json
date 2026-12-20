@@ -1,0 +1,6 @@
+{
+  "columns": {
+    "conc": {"min": 0, "max": 1000},
+    "temp": {"min": -5, "max": 50}
+  }
+}

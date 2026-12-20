@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "conc": {
+      "from_unit": "ug/mL",
+      "to_unit": "mg/L",
+      "unit_column": "conc_unit",
+      "factor": 1,
+      "offset": 0,
+      "precision": 1
+    }
+  }
+}
